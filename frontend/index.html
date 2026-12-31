@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>File Player · TOM TxP</title>
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<section id="login" class="login" hidden>
+  <form id="loginForm" class="card">
+    <img class="logo" src="logo.jpg" alt="TOM TxP logo">
+    <h1>File Player</h1>
+    <p class="muted">Upload files and play them right here.<br>New name? Just sign in, your own account is created automatically.</p>
+    <input name="username" placeholder="@username" autocomplete="username" required minlength="2" maxlength="33">
+    <input name="password" type="password" placeholder="Password (min. 4 characters)" autocomplete="current-password" required minlength="4">
+    <button class="btn primary">Sign in</button>
+    <p id="loginError" class="error" role="alert"></p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <div class="brand"><img class="logo small" src="logo.jpg" alt="TOM TxP logo"> File Player</div>
+    <div class="actions">
+      <span id="who"></span>
+      <button id="theme" class="btn ghost" title="Light / dark theme">◐</button>
+      <button id="logout" class="btn ghost">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <aside>
+      <label id="drop" class="drop">
+        <input id="picker" type="file" multiple hidden>
+        <span class="big">⬆</span>
+        <strong>Upload files</strong>
+        <span class="muted">Click or drag &amp; drop here (up to 200 MB each)</span>
+      </label>
+      <div id="progress" hidden><div class="bar"><i id="fill"></i></div><small id="progressText"></small></div>
+
+      <label class="switch">
+        <input type="checkbox" id="auto" checked><span></span> Autoplay (on / off)
+      </label>
+
+      <div id="storage" class="muted"></div>
+      <input id="search" type="search" placeholder="🔍 Search files">
+      <div id="filters" class="chips"></div>
+      <ul id="list"></ul>
+    </aside>
+
+    <section id="player">
+      <div class="player-head">
+        <button id="close" class="btn ghost only-mobile" title="Close">✕</button>
+        <strong id="title">No file selected</strong>
+      </div>
+      <div id="stage"></div>
+      <div class="controls">
+        <button id="prev" class="btn" title="Previous file">⏮</button>
+        <button id="start" class="btn primary">▶ Play</button>
+        <button id="stop" class="btn dark">■ Stop</button>
+        <button id="restart" class="btn" title="Restart">↻</button>
+        <button id="next" class="btn" title="Next file">⏭</button>
+        <button id="full" class="btn" title="Fullscreen">⛶</button>
+        <button id="download" class="btn" title="Download">⬇</button>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
